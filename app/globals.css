@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color system (strict monochrome) ---- */
+  --color-bg: #f2f1ef; /* page background, warm off-white */
+  --color-surface: #ffffff; /* light pills, cards */
+  --color-surface-2: #f7f6f4; /* subtle nested surfaces */
+  --color-ink: #0a0a0a; /* primary text, dark cards/buttons */
+  --color-ink-2: #141414; /* dark card gradient end */
+  --color-muted: rgba(255, 255, 255, 0.66); /* secondary text over video */
+  --color-muted-2: rgba(255, 255, 255, 0.48); /* tertiary / placeholder */
+  --color-line: rgba(255, 255, 255, 0.12); /* hairline borders on glass */
+  --color-on-dark: #ffffff; /* text on dark surfaces */
+
+  /* ---- Font ---- */
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Radii ---- */
+  --radius-pill: 12px;
+  --radius-btn: 14px;
+  --radius-card: 20px;
+
+  /* ---- Fluid type tokens ---- */
+  --text-display: clamp(4rem, 14vw, 16rem);
+  --text-h1: clamp(2.5rem, 6vw, 5rem);
+  --text-h2: clamp(2rem, 4.5vw, 4rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+/* ---- Lenis smooth scroll baseline ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Lenis drives the scroll — keep native smooth-scroll off to avoid conflicts */
+    background-color: var(--color-bg);
+  }
+
+  body {
+    /* Transparent so the fixed VideoBackground reads through the layout */
+    background-color: transparent;
+    color: var(--color-on-dark);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* ---- Type utilities ---- */
+  .t-display {
+    font-size: var(--text-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  .t-h1 {
+    font-size: var(--text-h1);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .t-h2 {
+    font-size: var(--text-h2);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  .t-h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .t-eyebrow {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .t-body-l {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .t-body {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .t-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  /* ---- Layout container ---- */
+  .container-edge {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+
+  .section-pad {
+    padding-block: clamp(80px, 10vw, 160px);
+  }
+
+  /* ---- Dark gradient surface ---- */
+  .surface-dark {
+    background: linear-gradient(
+      180deg,
+      var(--color-ink) 0%,
+      var(--color-ink-2) 100%
+    );
+  }
+
+  /* ---- Frosted glass surfaces (over the cinematic video) ---- */
+  .glass {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-strong {
+    background: rgba(10, 10, 10, 0.45);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Legibility shadow for white type laid directly over the footage */
+  .text-cinematic {
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55);
+  }
+}
